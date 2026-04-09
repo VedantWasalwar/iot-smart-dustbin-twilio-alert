@@ -1,0 +1,219 @@
+:root {
+  --bg: #0b1220;
+  --card: rgba(255, 255, 255, 0.06);
+  --cardBorder: rgba(255, 255, 255, 0.12);
+  --text: rgba(255, 255, 255, 0.92);
+  --muted: rgba(255, 255, 255, 0.72);
+  --red: #ff3b3b;
+  --green: #1fe08b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica,
+    Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  background: radial-gradient(1200px 600px at 20% 10%, #1a2b5a 0%, transparent 60%),
+    radial-gradient(900px 500px at 80% 20%, #0f6a4a 0%, transparent 55%), var(--bg);
+  color: var(--text);
+}
+
+code {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.container {
+  width: 100%;
+  max-width: 880px;
+}
+
+.title {
+  margin: 0 0 16px 0;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+.card {
+  border: 1px solid var(--cardBorder);
+  background: var(--card);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(10px);
+}
+
+.card-empty {
+  border-color: rgba(31, 224, 139, 0.45);
+  background: linear-gradient(
+      0deg,
+      rgba(31, 224, 139, 0.16),
+      rgba(31, 224, 139, 0.06)
+    ),
+    var(--card);
+}
+
+.card-full {
+  border-color: rgba(255, 59, 59, 0.55);
+  background: linear-gradient(
+      0deg,
+      rgba(255, 59, 59, 0.20),
+      rgba(255, 59, 59, 0.06)
+    ),
+    var(--card);
+}
+
+.headerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.statusPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.statusIcon {
+  font-size: 18px;
+}
+
+.statusText {
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.refreshBtn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  padding: 10px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.refreshBtn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.metricGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.metric {
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: rgba(0, 0, 0, 0.14);
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.metricLabel {
+  color: var(--muted);
+  font-weight: 650;
+  font-size: 13px;
+  letter-spacing: 0.2px;
+}
+
+.metricValue {
+  margin-top: 8px;
+  font-size: 44px;
+  font-weight: 850;
+  line-height: 1.05;
+}
+
+.metricValueSmall {
+  margin-top: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.hint {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.errorBox {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 59, 59, 0.35);
+  background: rgba(255, 59, 59, 0.12);
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 650;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.20);
+  border-top-color: rgba(255, 255, 255, 0.85);
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.blink {
+  animation: blinkRed 1s infinite;
+}
+
+.blinkIcon {
+  animation: blinkIconOpacity 1s infinite;
+}
+
+@keyframes blinkIconOpacity {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes blinkRed {
+  0%,
+  100% {
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  }
+  50% {
+    box-shadow: 0 12px 40px rgba(255, 59, 59, 0.35);
+  }
+}
+
+@media (max-width: 760px) {
+  .metricGrid {
+    grid-template-columns: 1fr;
+  }
+  .metricValue {
+    font-size: 40px;
+  }
+}
+
