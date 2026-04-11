@@ -1,110 +1,75 @@
-## Smart Waste Bin Overflow Notifier
+# 🗑️ IoT Smart Dustbin with Twilio SMS Alert
 
-End-to-end IoT project:
+## 📌 Project Overview
+This project is an IoT-based Smart Dustbin system that detects garbage level using an ultrasonic sensor and sends SMS alerts using Twilio when the bin is full. It also includes a real-time dashboard for monitoring.
 
-Ultrasonic Sensor → Raspberry Pi Pico W → Django Backend (DRF) → React Frontend → Email Alert (SMTP)
+---
 
-## Hardware wiring (HC-SR04 → Pico W)
+## 🚀 Features
+- 📡 Real-time garbage level monitoring
+- 📲 SMS alerts using Twilio API
+- 🌐 Web dashboard interface
+- 🔄 Auto-refresh system
+- ⚠️ Full bin detection alert
 
-**HC-SR04 pins**
-- **VCC** → **VBUS (5V)** on Pico W
-- **GND** → **GND**
-- **TRIG** → **GP3**
-- **ECHO** → **GP2** (**through a voltage divider**)
+---
 
-### ECHO voltage divider (required)
+## 🖥️ Dashboard Preview
 
-HC-SR04 ECHO outputs ~5V, but Pico GPIO is **3.3V max**.
+![Smart Waste Bin Dashboard](dashboard.png)
 
-Use a simple divider:
-- ECHO → **R1 = 1kΩ** → junction → **GP2**
-- junction → **R2 = 2kΩ** → GND
+---
 
-This scales 5V down to about \(5 * 2/(1+2) = 3.33V\), which is safe.
+## 🛠️ Technologies Used
+- Raspberry Pi Pico
+- NodeMCU (ESP8266)
+- Ultrasonic Sensor (HC-SR04)
+- Twilio API (SMS)
+- HTML, CSS, JavaScript (Dashboard)
+- Python / Embedded C
 
-## Project structure
+---
 
-```
-smart_bin/
-  manage.py
-  requirements.txt
-  smart_bin/
-    settings.py
-    urls.py
-    wsgi.py
-    asgi.py
-  waste_monitor/
-    models.py
-    serializers.py
-    views.py
-    urls.py
-    email_utils.py
-    migrations/
-  frontend/
-    (React app files)
-```
+## ⚙️ Working Principle
+1. Ultrasonic sensor measures the distance inside the dustbin
+2. If distance < threshold → bin is FULL
+3. Raspberry Pi Pico sends signal to NodeMCU
+4. NodeMCU sends SMS via Twilio API
+5. Dashboard displays real-time status
 
-## Backend setup (Django + DRF)
+---
 
-### 1) Install Python
+## 📊 Sample Output
+- Distance: 5.9 cm
+- Status: FULL
+- SMS Alert: "Alert! Dustbin is full. Please empty it."
 
-Install **Python 3.11+** and make sure `python` works in your terminal.
+---
 
-### 2) Install dependencies
+## 📁 Project Structure
+iot-smart-dustbin-twilio-alert/
+│── pico_code/
+│── nodemcu_code/
+│── images/
+│── README.md
 
-From the workspace root:
 
-```bash
-cd smart_bin
-python -m pip install -r requirements.txt
-```
+---
 
-### 3) Configure email (Gmail SMTP)
+## ⚠️ Note
+Make sure to:
+- Configure Wi-Fi credentials
+- Add Twilio Account SID & Auth Token
+- Verify phone number in Twilio (trial account)
 
-Set environment variables (recommended) before starting the server:
+---
 
-- `GMAIL_USER` = your Gmail address (sender)
-- `GMAIL_APP_PASSWORD` = Gmail **App Password** (not your normal password)
-- `ALERT_TO_EMAIL` = recipient email address
+## 🔮 Future Enhancements
+- Mobile app integration
+- Cloud database (Firebase)
+- Automatic lid opening system
+- AI-based waste classification
 
-Windows PowerShell example:
 
-```powershell
-$env:GMAIL_USER="your@gmail.com"
-$env:GMAIL_APP_PASSWORD="xxxx xxxx xxxx xxxx"
-$env:ALERT_TO_EMAIL="recipient@example.com"
-```
-
-### 4) Migrate + run
-
-```bash
-python manage.py makemigrations
-python manage.py migrate
-python manage.py runserver 0.0.0.0:8000
-```
-
-API endpoints:
-- `POST /api/data/` body: `{"distance": 12.3}`
-- `GET /api/status/`
-
-## Frontend setup (React)
-
-Install Node.js 18+.
-
-From `smart_bin/frontend`:
-
-```bash
-npm install
-npm start
-```
-
-The UI auto-refreshes every 5 seconds from `http://localhost:8000/api/status/`.
-
-## Pico W (MicroPython / Thonny)
-
-Open `pico_waste_bin.py` in Thonny, fill in:
-- WiFi SSID / password
-- `SERVER_IP` (your PC/server running Django)
-
-Then run it on your Pico W.
-
+## ⭐ If you like this project
+Give it a ⭐ on GitHub!
