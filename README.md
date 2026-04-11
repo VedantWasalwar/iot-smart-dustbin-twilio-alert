@@ -16,7 +16,7 @@ This project is an IoT-based Smart Dustbin system that detects garbage level usi
 
 ## 🖥️ Dashboard Preview
 
-![Smart Waste Bin Dashboard](dashboard.png)
+![Smart Waste Bin Dashboard](dash.png)
 
 ---
 
