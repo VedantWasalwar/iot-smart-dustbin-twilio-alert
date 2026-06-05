@@ -54,15 +54,12 @@ iot-smart-dustbin-twilio-alert/
 │── README.md
 
 
----
-
 ## ⚠️ Note
 Make sure to:
 - Configure Wi-Fi credentials
 - Add Twilio Account SID & Auth Token
 - Verify phone number in Twilio (trial account)
 
----
 
 ## 🔮 Future Enhancements
 - Mobile app integration
